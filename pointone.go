@@ -1,3 +1,6 @@
-module learn.zone01kisumu.ke/git/mkangeth
+package piscine
 
-go 1.24.3
+func PointOne(n*int){
+	*n = 1
+}
+ 
