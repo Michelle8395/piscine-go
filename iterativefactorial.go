@@ -10,10 +10,6 @@ func IterativeFactorial(nb int) int {
 
 	result := 1
 	for i := 2; i <= nb; i++ {
-
-		if result > 2147483647/i {
-			return 0
-		}
 		result *= i
 	}
 	return result
