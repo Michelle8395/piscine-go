@@ -1,13 +1,11 @@
 package piscine
 
 func BasicJoin(elems []string) string {
+	result := ""
 
-result :=""
+	for _, s := range elems {
+		result += s
+	}
 
-for_, s := range elems{
-	result += s
-}
-
-return result
-
+	return result
 }
