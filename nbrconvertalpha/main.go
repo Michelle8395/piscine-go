@@ -15,6 +15,10 @@ func main() {
 		args = args[1:]
 	}
 
+	if len(args) == 0 {
+		return
+	}
+
 	for _, s := range args {
 		n := 0
 		valid := true
