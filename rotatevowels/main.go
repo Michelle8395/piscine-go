@@ -15,25 +15,6 @@ func isVowel(r rune) bool {
 	return false
 }
 
-func rotateVowels(s string) string {
-	runes := []rune(s)
-	var vowels []int
-	for i, r := range runes {
-		if isVowel(r) {
-			vowels = append(vowels, i)
-		}
-	}
-	if len(vowels) < 2 {
-		return s
-	}
-	last := runes[vowels[len(vowels)-1]]
-	for i := len(vowels) - 1; i > 0; i-- {
-		runes[vowels[i]] = runes[vowels[i-1]]
-	}
-	runes[vowels[0]] = last
-	return string(runes)
-}
-
 func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
@@ -41,10 +22,33 @@ func main() {
 		return
 	}
 
+	var vowels []rune
+	for _, arg := range args {
+		for _, r := range arg {
+			if isVowel(r) {
+				vowels = append(vowels, r)
+			}
+		}
+	}
+
+	if len(vowels) > 1 {
+
+		last := vowels[len(vowels)-1]
+		for i := len(vowels) - 1; i > 0; i-- {
+			vowels[i] = vowels[i-1]
+		}
+		vowels[0] = last
+	}
+
+	vowelIndex := 0
 	for i, arg := range args {
-		res := rotateVowels(arg)
-		for _, r := range res {
-			z01.PrintRune(r)
+		for _, r := range arg {
+			if isVowel(r) && len(vowels) > 0 {
+				z01.PrintRune(vowels[vowelIndex])
+				vowelIndex++
+			} else {
+				z01.PrintRune(r)
+			}
 		}
 		if i != len(args)-1 {
 			z01.PrintRune(' ')
