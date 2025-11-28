@@ -9,7 +9,19 @@ import (
 func main() {
 	prog := os.Args[0]
 
-	for _, r := range prog {
+	lastSlash := -1
+	for i, r := range prog {
+		if r == '/' {
+			lastSlash = i
+		}
+	}
+
+	start := 0
+	if lastSlash != -1 {
+		start = lastSlash + 1
+	}
+
+	for _, r := range prog[start:] {
 		z01.PrintRune(r)
 	}
 	z01.PrintRune('\n')
