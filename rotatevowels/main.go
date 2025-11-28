@@ -17,7 +17,8 @@ func isVowel(r rune) bool {
 
 func main() {
 	args := os.Args[1:]
-	if len(args) == 0 {
+
+	if len(args) < 1 {
 		z01.PrintRune('\n')
 		return
 	}
@@ -31,27 +32,36 @@ func main() {
 		}
 	}
 
-	if len(vowels) > 1 {
-
-		last := vowels[len(vowels)-1]
-		for i := len(vowels) - 1; i > 0; i-- {
-			vowels[i] = vowels[i-1]
+	if len(vowels) == 0 {
+		for i, arg := range args {
+			if i > 0 {
+				z01.PrintRune(' ')
+			}
+			for _, r := range arg {
+				z01.PrintRune(r)
+			}
 		}
-		vowels[0] = last
+		z01.PrintRune('\n')
+		return
+	}
+
+	for i := len(vowels)/2 - 1; i >= 0; i-- {
+		opp := len(vowels) - 1 - i
+		vowels[i], vowels[opp] = vowels[opp], vowels[i]
 	}
 
 	vowelIndex := 0
-	for i, arg := range args {
+	for argIndex, arg := range args {
+		if argIndex > 0 {
+			z01.PrintRune(' ')
+		}
 		for _, r := range arg {
-			if isVowel(r) && len(vowels) > 0 {
+			if isVowel(r) {
 				z01.PrintRune(vowels[vowelIndex])
 				vowelIndex++
 			} else {
 				z01.PrintRune(r)
 			}
-		}
-		if i != len(args)-1 {
-			z01.PrintRune(' ')
 		}
 	}
 	z01.PrintRune('\n')
