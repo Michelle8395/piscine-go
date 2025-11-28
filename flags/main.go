@@ -7,30 +7,27 @@ import (
 )
 
 func printHelp() {
-	print := func(s string) {
-		for _, r := range s {
+	helpText := []string{
+		"--insert",
+		"  -i",
+		"\t This flag inserts the string into the string passed as argument.",
+		"--order",
+		"  -o",
+		"\t This flag will behave like a boolean, if it is called it will order the argument.",
+	}
+
+	for _, line := range helpText {
+		for _, r := range line {
 			z01.PrintRune(r)
 		}
 		z01.PrintRune('\n')
 	}
-
-	print("--insert")
-	print("  -i")
-	print("\t This flag inserts the string into the string passed as argument.")
-	print("--order")
-	print("  -o")
-	print("\t This flag will behave like a boolean, if it is called it will order the argument.")
 }
 
 func main() {
 	args := os.Args[1:]
 
-	if len(args) == 0 {
-		printHelp()
-		return
-	}
-
-	if args[0] == "--help" || args[0] == "-h" {
+	if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
 		printHelp()
 		return
 	}
