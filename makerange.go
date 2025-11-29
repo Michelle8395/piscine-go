@@ -10,7 +10,7 @@ func MakeRange(min, max int) []int {
 	result := make([]int, size)
 
 	for i := 0; i < size; i++ {
-		result[i] = min + 1
+		result[i] = min + i
 	}
 
 	return result
