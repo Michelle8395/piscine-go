@@ -1,19 +1,18 @@
 package main
 
 import (
-	"fmt"
 	"io"
 	"os"
 )
 
 func printFile(path string) error {
-	file, err := os.Open(path)
+	f, err := os.Open(path)
 	if err != nil {
 		return err
 	}
-	defer file.Close()
+	defer f.Close()
 
-	_, err = io.Copy(os.Stdout, file)
+	_, err = io.Copy(os.Stdout, f)
 	return err
 }
 
@@ -23,16 +22,16 @@ func main() {
 	if len(args) == 0 {
 		_, err := io.Copy(os.Stdout, os.Stdin)
 		if err != nil {
-			fmt.Println(err)
+			os.Stderr.Write([]byte(err.Error() + "\n"))
 			os.Exit(1)
 		}
 		return
 	}
 
-	for _, file := range args {
-		err := printFile(file)
+	for _, path := range args {
+		err := printFile(path)
 		if err != nil {
-			fmt.Printf("ERROR: %v\n", err)
+			os.Stderr.Write([]byte("ERROR: " + err.Error() + "\n"))
 			os.Exit(1)
 		}
 	}
