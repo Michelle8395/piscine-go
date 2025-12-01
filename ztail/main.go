@@ -32,7 +32,6 @@ func tailBytes(path string, n int) error {
 	for {
 		readCount, readErr := f.Read(buf)
 		if readCount > 0 {
-			// Write to stdout
 			os.Stdout.Write(buf[:readCount])
 		}
 		if readErr != nil {
@@ -60,16 +59,28 @@ func main() {
 
 	files := args[3:]
 	errorHappened := false
+	firstPrinted := false
 
-	for i, file := range files {
+	for _, path := range files {
+
+		f, err := os.Open(path)
+		if err != nil {
+
+			fmt.Println(err)
+			errorHappened = true
+			continue
+		}
+		f.Close()
+
 		if len(files) > 1 {
-			if i > 0 {
+			if firstPrinted {
 				fmt.Println()
 			}
-			fmt.Printf("==> %s <==\n", file)
+			fmt.Printf("==> %s <==\n", path)
+			firstPrinted = true
 		}
 
-		err := tailBytes(file, n)
+		err = tailBytes(path, n)
 		if err != nil {
 			fmt.Println(err)
 			errorHappened = true
