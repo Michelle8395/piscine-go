@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"os"
 )
 
@@ -19,7 +18,7 @@ func tailBytes(path string, n int) error {
 	}
 
 	size := info.Size()
-	var offset int64 = 0
+	offset := int64(0)
 	if size > int64(n) {
 		offset = size - int64(n)
 	}
@@ -29,35 +28,48 @@ func tailBytes(path string, n int) error {
 		return err
 	}
 
-	_, err = io.Copy(os.Stdout, f)
-	return err
+	buf := make([]byte, 4096)
+	for {
+		readCount, readErr := f.Read(buf)
+		if readCount > 0 {
+			// Write to stdout
+			os.Stdout.Write(buf[:readCount])
+		}
+		if readErr != nil {
+			break
+		}
+	}
+
+	return nil
 }
 
 func main() {
-	if len(os.Args) < 3 || os.Args[1] != "-c" {
+	args := os.Args
+
+	if len(args) < 4 || args[1] != "-c" {
 		fmt.Fprintln(os.Stderr, "usage: ztail -c <n> file...")
 		os.Exit(1)
 	}
 
 	var n int
-	_, err := fmt.Sscanf(os.Args[2], "%d", &n)
+	_, err := fmt.Sscanf(args[2], "%d", &n)
 	if err != nil || n < 0 {
 		fmt.Fprintln(os.Stderr, "invalid count")
 		os.Exit(1)
 	}
 
-	files := os.Args[3:]
+	files := args[3:]
 	errorHappened := false
 
-	for i, path := range files {
+	for i, file := range files {
 		if len(files) > 1 {
 			if i > 0 {
 				fmt.Println()
 			}
-			fmt.Printf("==> %s <==\n", path)
+			fmt.Printf("==> %s <==\n", file)
 		}
 
-		err := tailBytes(path, n)
+		err := tailBytes(file, n)
 		if err != nil {
 			fmt.Println(err)
 			errorHappened = true
