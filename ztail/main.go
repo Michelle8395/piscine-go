@@ -59,13 +59,12 @@ func main() {
 
 	files := args[3:]
 	errorHappened := false
-	firstPrinted := false
+	firstValidPrinted := false
 
 	for _, path := range files {
 
 		f, err := os.Open(path)
 		if err != nil {
-
 			fmt.Println(err)
 			errorHappened = true
 			continue
@@ -73,11 +72,14 @@ func main() {
 		f.Close()
 
 		if len(files) > 1 {
-			if firstPrinted {
+
+			if firstValidPrinted {
+				fmt.Println()
+			} else {
 				fmt.Println()
 			}
 			fmt.Printf("==> %s <==\n", path)
-			firstPrinted = true
+			firstValidPrinted = true
 		}
 
 		err = tailBytes(path, n)
