@@ -5,9 +5,10 @@ func StringToIntSlice(str string) []int {
 		return nil
 	}
 
-	res := make([]int, len(str))
-	for i, c := range str {
-		res[i] = int(c)
+	result := []int{}
+
+	for _, c := range str {
+		result = append(result, int(c))
 	}
-	return res
+	return result
 }
