@@ -19,4 +19,3 @@ func Compact(ptr *[]string) int {
 
 	return j
 }
-
