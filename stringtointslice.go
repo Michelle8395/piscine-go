@@ -1,11 +1,13 @@
 package piscine
 
 func StringToIntSlice(str string) []int {
-	result := make([]int, 0)
-
-	for _, c := range str {
-		result = append(result, int(c))
+	if str == "" {
+		return nil
 	}
 
-	return result
+	res := make([]int, len(str))
+	for i, c := range str {
+		res[i] = int(c)
+	}
+	return res
 }
