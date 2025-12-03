@@ -6,7 +6,7 @@ func Compact(ptr *[]string) int {
 	}
 
 	slice := *ptr
-	j := 0  
+	j := 0
 
 	for i := 0; i < len(slice); i++ {
 		if slice[i] != "" {
@@ -15,8 +15,8 @@ func Compact(ptr *[]string) int {
 		}
 	}
 
-	 
 	*ptr = slice[:j]
 
 	return j
 }
+
