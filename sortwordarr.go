@@ -8,7 +8,7 @@ func SortWordArr(a []string) {
 
 	for i := 0; i < n-1; i++ {
 		for j := i + 1; j < n; j++ {
-			if a[j] < a[i] { 
+			if a[j] < a[i] {
 				a[i], a[j] = a[j], a[i]
 			}
 		}
