@@ -15,7 +15,6 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	 
 	if word != "" {
 		result[word]++
 	}
