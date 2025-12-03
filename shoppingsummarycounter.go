@@ -1,14 +1,23 @@
 package piscine
 
-import "strings"
-
 func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
 
-	items := strings.Fields(str)
+	word := ""
+	for i := 0; i < len(str); i++ {
+		if str[i] != ' ' {
+			word += string(str[i])
+		} else {
+			if word != "" {
+				result[word]++
+				word = ""
+			}
+		}
+	}
 
-	for _, item := range items {
-		result[item]++
+	 
+	if word != "" {
+		result[word]++
 	}
 
 	return result
