@@ -8,14 +8,14 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		if str[i] != ' ' {
 			current += string(str[i])
 		} else {
-			if current != "" {
+			if current != "" {  
 				result[current]++
 				current = ""
 			}
 		}
 	}
 
-	if current != "" {
+	if current != "" {  
 		result[current]++
 	}
 
