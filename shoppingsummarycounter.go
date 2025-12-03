@@ -2,21 +2,21 @@ package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
+	current := ""
 
-	word := ""
 	for i := 0; i < len(str); i++ {
 		if str[i] != ' ' {
-			word += string(str[i])
+			current += string(str[i])
 		} else {
-			if word != "" {
-				result[word]++
-				word = ""
+			if current != "" {
+				result[current]++
+				current = ""
 			}
 		}
 	}
 
-	if word != "" {
-		result[word]++
+	if current != "" {
+		result[current]++
 	}
 
 	return result
