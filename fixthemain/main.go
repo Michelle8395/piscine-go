@@ -3,29 +3,30 @@ package main
 import "github.com/01-edu/z01"
 
 type Door struct {
-	state int
+	state bool
 }
 
 const (
-	OPEN  = 1
-	CLOSE = 0
+	OPEN  = true
+	CLOSE = false
 )
 
 func PrintStr(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
 	}
-}
-
-func CloseDoor(ptrDoor *Door) bool {
-	PrintStr("Door Closing...")
-	ptrDoor.state = CLOSE
-	return true
+	z01.PrintRune('\n')
 }
 
 func OpenDoor(ptrDoor *Door) bool {
 	PrintStr("Door Opening...")
 	ptrDoor.state = OPEN
+	return true
+}
+
+func CloseDoor(ptrDoor *Door) bool {
+	PrintStr("Door Closing...")
+	ptrDoor.state = CLOSE
 	return true
 }
 
@@ -47,6 +48,9 @@ func main() {
 		OpenDoor(door)
 	}
 	if IsDoorOpen(door) {
+		CloseDoor(door)
+	}
+	if door.state == OPEN {
 		CloseDoor(door)
 	}
 }
