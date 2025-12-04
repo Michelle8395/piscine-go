@@ -1,12 +1,11 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	result := ""
-	count := 0
-	word := ""
+	runes := []rune(str)
+	n := len(runes)
 
 	nonSpace := 0
-	for _, r := range str {
+	for _, r := range runes {
 		if r != ' ' {
 			nonSpace++
 		}
@@ -15,12 +14,15 @@ func LoafOfBread(str string) string {
 		return "Invalid Output\n"
 	}
 
+	result := ""
 	i := 0
-	runes := []rune(str)
 
-	for i < len(runes) {
+	for i < n {
 
-		for count < 5 && i < len(runes) {
+		word := ""
+		count := 0
+
+		for i < n && count < 5 {
 			if runes[i] != ' ' {
 				word += string(runes[i])
 				count++
@@ -28,24 +30,17 @@ func LoafOfBread(str string) string {
 			i++
 		}
 
-		if count == 5 {
+		if word != "" {
 			result += word + " "
-			word = ""
-			count = 0
+		}
 
-			for i < len(runes) {
-				if runes[i] != ' ' {
-					i++
-					break
-				}
-				i++
-			}
+		if i < n {
+			i++
 		}
 	}
 
-	if result != "" {
-		result = result[:len(result)-1] + "\n"
+	if len(result) > 0 && result[len(result)-1] == ' ' {
+		result = result[:len(result)-1]
 	}
-
-	return result
+	return result + "\n"
 }
