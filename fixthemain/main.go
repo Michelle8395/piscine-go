@@ -1,4 +1,4 @@
-package piscine
+package main
 
 import "github.com/01-edu/z01"
 
@@ -29,9 +29,9 @@ func OpenDoor(ptrDoor *Door) bool {
 	return true
 }
 
-func IsDoorOpen(door *Door) bool {
+func IsDoorOpen(ptrDoor *Door) bool {
 	PrintStr("is the Door opened ?")
-	return door.state == OPEN
+	return ptrDoor.state == OPEN
 }
 
 func IsDoorClose(ptrDoor *Door) bool {
@@ -47,9 +47,6 @@ func main() {
 		OpenDoor(door)
 	}
 	if IsDoorOpen(door) {
-		CloseDoor(door)
-	}
-	if door.state == OPEN {
 		CloseDoor(door)
 	}
 }
