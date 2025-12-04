@@ -1,6 +1,10 @@
 package piscine
 
 func LoafOfBread(str string) string {
+	if str == "" {
+		return "\n"
+	}
+
 	runes := []rune(str)
 	n := len(runes)
 
@@ -10,6 +14,7 @@ func LoafOfBread(str string) string {
 			nonSpace++
 		}
 	}
+
 	if nonSpace < 5 {
 		return "Invalid Output\n"
 	}
@@ -42,5 +47,6 @@ func LoafOfBread(str string) string {
 	if len(result) > 0 && result[len(result)-1] == ' ' {
 		result = result[:len(result)-1]
 	}
+
 	return result + "\n"
 }
