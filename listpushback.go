@@ -11,6 +11,10 @@ type List struct {
 }
 
 func ListPushBack(l *List, data interface{}) {
+	if l == nil {
+		return
+	}
+
 	newNode := &NodeL{Data: data}
 
 	if l.Head == nil {
