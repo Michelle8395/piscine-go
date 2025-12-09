@@ -22,18 +22,15 @@ func ListPushBack(l *List, data interface{}) {
 }
 
 func ListRemoveIf(l *List, data_ref interface{}) {
-	
 	for l.Head != nil && l.Head.Data == data_ref {
 		l.Head = l.Head.Next
 	}
 
-	
 	if l.Head == nil {
 		l.Tail = nil
 		return
 	}
 
-	
 	prev := l.Head
 	current := l.Head.Next
 
