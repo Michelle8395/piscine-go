@@ -12,7 +12,6 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	if root == nil {
 		return &TreeNode{Data: data}
 	}
-
 	if data < root.Data {
 		root.Left = BTreeInsertData(root.Left, data)
 		root.Left.Parent = root
@@ -20,7 +19,6 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 		root.Right = BTreeInsertData(root.Right, data)
 		root.Right.Parent = root
 	}
-
 	return root
 }
 
@@ -29,7 +27,6 @@ func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
 	if root == nil {
 		return nil
 	}
-
 	if elem < root.Data {
 		return BTreeSearchItem(root.Left, elem)
 	} else if elem > root.Data {
@@ -69,17 +66,14 @@ func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
 		}
 		return rplc
 	}
-
 	if node.Parent.Left == node {
 		node.Parent.Left = rplc
 	} else {
 		node.Parent.Right = rplc
 	}
-
 	if rplc != nil {
 		rplc.Parent = node.Parent
 	}
-
 	return root
 }
 
@@ -108,6 +102,5 @@ func BTreeDeleteNode(root, node *TreeNode) *TreeNode {
 			successor.Left.Parent = successor
 		}
 	}
-
 	return root
 }
